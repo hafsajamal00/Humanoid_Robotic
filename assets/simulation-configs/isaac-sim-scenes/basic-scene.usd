@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "Isaac Sim 2023.1.0"
+        dictionary physicsScene = {
+            bool enable_gpu_physics = 0
+            int default_physics_dt = 2000
+            int stabilization_mode = 2
+            bool enable_debug_draw = 0
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "GroundPlane"
+    {
+        def RigidBody "CollisionPlane"
+        {
+            uniform token physics:approximateShape = "convexHull"
+            bool physics:kinematicEnabled = 1
+            rel physics:filteredPairs = []
+            rel physics:material = </World/PhysicsMaterial>
+        }
+        def PhysicsMaterial "PhysicsMaterial"
+        {
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0.0
+            float physics:staticFriction = 0.5
+        }
+    }
+
+    def Xform "Lights"
+    {
+        def DistantLight "DistantLight"
+        {
+            float brightness = 500
+            color3f color = (0.9, 0.9, 0.9)
+            float angle = 0.53
+            float exposure = 0
+            float intensity = 10
+            float range = 10
+        }
+        def DomeLight "DomeLight"
+        {
+            float brightness = 0.5
+            color3f color = (1, 1, 1)
+            float exposure = 0
+            float intensity = 0.5
+            bool visible = 0
+        }
+    }
+
+    def Camera "Camera"
+    {
+        float3 clippingRange = (0.01, 1000000)
+        float focalLength = 24
+        float horizontalAperture = 36
+        float verticalAperture = 20.25
+        float3x3 worldOrientation = [(1, 0, 0), (0, 0.9396926207859084, -0.3420201433256686), (0, 0.3420201433256686, 0.9396926207859084)]
+        float3 worldPosition = (1.892486572265625, -2.6990432739257812, 1.57830810546875)
+    }
+}

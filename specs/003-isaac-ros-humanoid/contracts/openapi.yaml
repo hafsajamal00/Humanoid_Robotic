@@ -1,0 +1,532 @@
+# OpenAPI Contract: Isaac ROS Humanoid Navigation API
+
+openapi: 3.0.0
+info:
+  title: Isaac ROS Humanoid Navigation API
+  description: API for educational modules covering NVIDIA Isaac Sim, Isaac ROS VSLAM, and Nav2 path planning for humanoid robots
+  version: 1.0.0
+
+paths:
+  /simulations:
+    post:
+      summary: Create a new Isaac Sim simulation environment
+      description: Sets up a photorealistic humanoid robot simulation with configurable physics properties
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+      responses:
+        '201':
+          description: Simulation created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+        '400':
+          description: Invalid simulation parameters
+        '500':
+          description: Internal server error during simulation setup
+
+  /simulations/{simulationId}:
+    get:
+      summary: Get simulation details
+      description: Retrieves details about a specific simulation environment
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Simulation details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResponse'
+        '404':
+          description: Simulation not found
+
+  /vslam/{simulationId}/start:
+    post:
+      summary: Start VSLAM processing
+      description: Begins hardware-accelerated Visual SLAM for the humanoid robot in the specified simulation
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: VSLAM started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VSLAMStatus'
+        '404':
+          description: Simulation not found
+        '500':
+          description: VSLAM initialization failed
+
+  /vslam/{simulationId}/status:
+    get:
+      summary: Get VSLAM status
+      description: Retrieves the current status of VSLAM processing
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: VSLAM status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VSLAMStatus'
+        '404':
+          description: Simulation not found
+
+  /navigation/{simulationId}/plan:
+    post:
+      summary: Plan path for humanoid robot
+      description: Uses Nav2 to plan a path for the humanoid robot considering bipedal locomotion constraints
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NavigationRequest'
+      responses:
+        '200':
+          description: Path planned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NavigationResponse'
+        '400':
+          description: Invalid navigation parameters
+        '404':
+          description: Simulation not found
+        '500':
+          description: Path planning failed
+
+  /navigation/{simulationId}/execute:
+    post:
+      summary: Execute planned navigation
+      description: Executes the planned path for the humanoid robot in simulation
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NavigationExecutionRequest'
+      responses:
+        '200':
+          description: Navigation execution started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NavigationStatus'
+        '400':
+          description: Invalid execution parameters
+        '404':
+          description: Simulation not found
+        '500':
+          description: Navigation execution failed
+
+  /synthetic-data/{simulationId}/generate:
+    post:
+      summary: Generate synthetic training data
+      description: Creates synthetic sensor data from the Isaac Sim environment for training purposes
+      parameters:
+        - name: simulationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyntheticDataRequest'
+      responses:
+        '200':
+          description: Synthetic data generation started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyntheticDataResponse'
+        '400':
+          description: Invalid data generation parameters
+        '404':
+          description: Simulation not found
+        '500':
+          description: Data generation failed
+
+components:
+  schemas:
+    SimulationRequest:
+      type: object
+      required:
+        - robotModel
+        - environmentConfig
+      properties:
+        robotModel:
+          type: string
+          description: Path to the humanoid robot model (URDF/SDF)
+          example: "models/humanoid/Atlas.urdf"
+        environmentConfig:
+          type: object
+          description: Configuration for the simulation environment
+          properties:
+            scene:
+              type: string
+              description: Scene description (SDF/USD)
+              example: "scenes/outdoor_park.usd"
+            physics:
+              type: object
+              properties:
+                gravity:
+                  type: number
+                  format: float
+                  description: Gravity value in m/s^2
+                  example: 9.81
+                friction:
+                  type: number
+                  format: float
+                  description: Coefficient of friction
+                  example: 0.5
+            lighting:
+              type: object
+              properties:
+                intensity:
+                  type: number
+                  format: float
+                  example: 1.0
+                color:
+                  type: string
+                  example: "#FFFFFF"
+        sensorConfig:
+          type: object
+          description: Sensor configurations for the robot
+          properties:
+            cameras:
+              type: array
+              items:
+                $ref: '#/components/schemas/CameraConfig'
+            lidar:
+              $ref: '#/components/schemas/LidarConfig'
+            imu:
+              $ref: '#/components/schemas/ImuConfig'
+
+    SimulationResponse:
+      type: object
+      properties:
+        simulationId:
+          type: string
+          description: Unique identifier for the simulation
+          example: "sim_001"
+        status:
+          type: string
+          description: Current status of the simulation
+          enum: [created, running, paused, stopped]
+          example: "running"
+        robotId:
+          type: string
+          description: Identifier for the humanoid robot in simulation
+          example: "robot_001"
+        environment:
+          type: string
+          description: Description of the simulation environment
+          example: "outdoor_park"
+        sensors:
+          type: array
+          items:
+            type: string
+          description: List of active sensors
+          example: ["front_camera", "lidar_360", "imu_base"]
+
+    CameraConfig:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "front_camera"
+        resolution:
+          type: object
+          properties:
+            width:
+              type: integer
+              example: 1920
+            height:
+              type: integer
+              example: 1080
+        fieldOfView:
+          type: number
+          format: float
+          example: 60.0
+
+    LidarConfig:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "lidar_360"
+        range:
+          type: number
+          format: float
+          example: 25.0
+        pointsPerSecond:
+          type: integer
+          example: 1000000
+
+    ImuConfig:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "imu_base"
+        noiseDensity:
+          type: number
+          format: float
+          example: 0.0008
+
+    VSLAMStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [idle, initializing, tracking, lost, error]
+          example: "tracking"
+        mapId:
+          type: string
+          example: "map_001"
+        localizationAccuracy:
+          type: number
+          format: float
+          description: Current localization accuracy (in meters)
+          example: 0.05
+        processingFPS:
+          type: number
+          format: float
+          description: Current processing rate
+          example: 30.0
+        hardwareAcceleration:
+          type: boolean
+          description: Whether GPU acceleration is active
+          example: true
+
+    NavigationRequest:
+      type: object
+      required:
+        - goalPose
+      properties:
+        goalPose:
+          type: object
+          required: [x, y, theta]
+          properties:
+            x:
+              type: number
+              format: float
+              example: 5.0
+            y:
+              type: number
+              format: float
+              example: 3.0
+            theta:
+              type: number
+              format: float
+              example: 1.57
+        constraints:
+          type: object
+          description: Humanoid-specific navigation constraints
+          properties:
+            maxStepHeight:
+              type: number
+              format: float
+              example: 0.15
+            minTurningRadius:
+              type: number
+              format: float
+              example: 0.3
+            centerOfMassLimits:
+              type: object
+              properties:
+                x:
+                  type: number
+                  format: float
+                  example: 0.1
+                y:
+                  type: number
+                  format: float
+                  example: 0.1
+
+    NavigationResponse:
+      type: object
+      properties:
+        pathId:
+          type: string
+          example: "path_001"
+        waypoints:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pose'
+        pathCost:
+          type: number
+          format: float
+          example: 15.5
+        executionTime:
+          type: number
+          format: float
+          description: Estimated execution time in seconds
+          example: 45.0
+
+    NavigationExecutionRequest:
+      type: object
+      required:
+        - pathId
+      properties:
+        pathId:
+          type: string
+          description: ID of the path to execute
+          example: "path_001"
+        speedFactor:
+          type: number
+          format: float
+          description: Speed multiplier (0.1 to 2.0)
+          example: 1.0
+        safetyOverride:
+          type: boolean
+          description: Whether to bypass safety checks (for testing only)
+          example: false
+
+    NavigationStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [idle, planning, executing, paused, completed, error]
+          example: "executing"
+        currentWaypoint:
+          type: integer
+          example: 5
+        remainingWaypoints:
+          type: integer
+          example: 10
+        progress:
+          type: number
+          format: float
+          description: Completion percentage
+          example: 33.3
+        currentPose:
+          $ref: '#/components/schemas/Pose'
+        velocity:
+          type: number
+          format: float
+          description: Current movement speed
+          example: 0.5
+
+    SyntheticDataRequest:
+      type: object
+      required:
+        - dataType
+        - duration
+      properties:
+        dataType:
+          type: array
+          items:
+            type: string
+            enum: [camera, lidar, imu, depth, semantic_segmentation]
+          example: ["camera", "lidar"]
+        duration:
+          type: number
+          format: float
+          description: Duration in seconds
+          example: 60.0
+        format:
+          type: string
+          description: Output format
+          enum: [rosbag, kitti, nuscenes]
+          example: "rosbag"
+        annotationLevels:
+          type: object
+          description: Level of annotation for different data types
+          properties:
+            bounding_boxes:
+              type: boolean
+              example: true
+            semantic_segmentation:
+              type: boolean
+              example: false
+            depth_maps:
+              type: boolean
+              example: true
+
+    SyntheticDataResponse:
+      type: object
+      properties:
+        dataId:
+          type: string
+          example: "data_001"
+        status:
+          type: string
+          enum: [queued, generating, completed, failed]
+          example: "generating"
+        estimatedCompletion:
+          type: string
+          format: date-time
+          example: "2025-12-12T10:30:00Z"
+        dataSize:
+          type: number
+          format: float
+          description: Estimated size in GB
+          example: 2.5
+        outputPath:
+          type: string
+          example: "/data/synthetic/sim_001/data_001.bag"
+
+    Pose:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+        orientation:
+          type: object
+          properties:
+            x:
+              type: number
+              format: float
+            y:
+              type: number
+              format: float
+            z:
+              type: number
+              format: float
+            w:
+              type: number
+              format: float

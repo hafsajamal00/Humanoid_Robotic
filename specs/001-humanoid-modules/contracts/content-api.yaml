@@ -1,0 +1,369 @@
+# Content API Contract for Physical AI & Humanoid Robotics Book
+
+# This contract defines the structure and access patterns for educational content
+# The API is conceptual and represents how content could be accessed programmatically
+# if a dynamic system were built on top of the static Docusaurus site
+
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Book API
+  description: API for accessing educational content about ROS 2, sensors, and humanoid robotics
+  version: 1.0.0
+
+paths:
+  /modules:
+    get:
+      summary: List all available modules
+      description: Returns a list of all educational modules in the book
+      responses:
+        '200':
+          description: List of modules
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  modules:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Module'
+
+  /modules/{moduleId}:
+    get:
+      summary: Get module details
+      description: Returns detailed information about a specific module
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          description: ID of the module to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Module details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Module'
+        '404':
+          description: Module not found
+
+  /modules/{moduleId}/chapters:
+    get:
+      summary: List chapters in a module
+      description: Returns all chapters within a specific module
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          description: ID of the module
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of chapters in the module
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  chapters:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Chapter'
+
+  /chapters/{chapterId}:
+    get:
+      summary: Get chapter content
+      description: Returns the content of a specific chapter
+      parameters:
+        - name: chapterId
+          in: path
+          required: true
+          description: ID of the chapter to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chapter content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChapterWithContent'
+        '404':
+          description: Chapter not found
+
+  /chapters/{chapterId}/code-examples:
+    get:
+      summary: Get code examples for a chapter
+      description: Returns all code examples associated with a chapter
+      parameters:
+        - name: chapterId
+          in: path
+          required: true
+          description: ID of the chapter
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of code examples
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  codeExamples:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CodeExample'
+
+  /search:
+    get:
+      summary: Search content
+      description: Search across all modules and chapters
+      parameters:
+        - name: query
+          in: query
+          required: true
+          description: Search query
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          description: Filter by content type (module, chapter, code)
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SearchResult'
+
+components:
+  schemas:
+    Module:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - order
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the module
+          example: "module-2"
+        title:
+          type: string
+          description: Title of the module
+          example: "Module 2: Sensor Integration & Perception"
+        description:
+          type: string
+          description: Brief description of the module
+          example: "Learn about sensors and perception in robotics"
+        order:
+          type: integer
+          description: Order of the module in the sequence
+          example: 2
+        learningOutcomes:
+          type: array
+          items:
+            type: string
+          description: Learning outcomes for the module
+          example: ["Understand different sensor types", "Work with sensor data streams"]
+        estimatedDuration:
+          type: integer
+          description: Estimated time in hours to complete the module
+          example: 10
+        prerequisites:
+          type: array
+          items:
+            type: string
+          description: Prerequisites for this module
+          example: ["Module 1: ROS 2 fundamentals"]
+
+    Chapter:
+      type: object
+      required:
+        - id
+        - title
+        - moduleId
+        - order
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the chapter
+          example: "sensor-types"
+        title:
+          type: string
+          description: Title of the chapter
+          example: "Sensor Types (LIDAR, IMU, Cameras)"
+        moduleId:
+          type: string
+          description: ID of the parent module
+          example: "module-2"
+        description:
+          type: string
+          description: Brief description of the chapter
+          example: "Introduction to different types of sensors used in robotics"
+        order:
+          type: integer
+          description: Order of the chapter within the module
+          example: 1
+        learningOutcomes:
+          type: array
+          items:
+            type: string
+          description: Learning outcomes for the chapter
+          example: ["Identify different sensor types", "Understand sensor data formats"]
+        estimatedDuration:
+          type: integer
+          description: Estimated time in minutes to complete the chapter
+          example: 45
+
+    ChapterWithContent:
+      allOf:
+        - $ref: '#/components/schemas/Chapter'
+        - type: object
+          properties:
+            content:
+              type: string
+              description: Markdown content of the chapter
+              example: "# Sensor Types\n\nRobots use various sensors to perceive..."
+            codeExamples:
+              type: array
+              items:
+                $ref: '#/components/schemas/CodeExample'
+            exercises:
+              type: array
+              items:
+                $ref: '#/components/schemas/StudentExercise'
+
+    CodeExample:
+      type: object
+      required:
+        - id
+        - title
+        - code
+        - language
+        - chapterId
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the code example
+          example: "sensor-subscriber-001"
+        title:
+          type: string
+          description: Brief title of the code example
+          example: "Simple LIDAR Subscriber"
+        code:
+          type: string
+          description: The actual code (under 20 lines as per requirements)
+          example: "import rclpy\nfrom rclpy.node import Node\n# ... ROS 2 code here"
+        language:
+          type: string
+          description: Programming language of the example
+          example: "python"
+          enum: [python, cpp, bash]
+        chapterId:
+          type: string
+          description: ID of the chapter this example belongs to
+          example: "sensor-types"
+        explanation:
+          type: string
+          description: Explanation of what the code does
+          example: "This example shows how to subscribe to LIDAR data in ROS 2"
+        ros2Components:
+          type: array
+          items:
+            type: string
+          description: ROS 2 components used in the example
+          example: ["sensor_msgs/LaserScan", "rclpy", "Node"]
+        validationStatus:
+          type: string
+          description: Validation status of the code
+          example: "verified"
+          enum: [untested, tested, verified]
+
+    StudentExercise:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - chapterId
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the exercise
+          example: "exercise-001"
+        title:
+          type: string
+          description: Title of the exercise
+          example: "Create a Sensor Publisher"
+        description:
+          type: string
+          description: Detailed description of the exercise
+          example: "Create a ROS 2 node that publishes mock sensor data"
+        chapterId:
+          type: string
+          description: ID of the chapter this exercise belongs to
+          example: "sensor-types"
+        difficulty:
+          type: string
+          description: Difficulty level of the exercise
+          example: "intermediate"
+          enum: [beginner, intermediate, advanced]
+        estimatedTime:
+          type: integer
+          description: Estimated time in minutes to complete
+          example: 30
+        instructions:
+          type: array
+          items:
+            type: string
+          description: Step-by-step instructions
+        expectedOutcomes:
+          type: array
+          items:
+            type: string
+          description: What students should learn/produce
+        solution:
+          type: string
+          description: Reference solution (for instructors)
+
+    SearchResult:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID of the found item
+        title:
+          type: string
+          description: Title of the found item
+        type:
+          type: string
+          description: Type of the found item
+          enum: [module, chapter, code]
+        moduleId:
+          type: string
+          description: Module ID if applicable
+        chapterId:
+          type: string
+          description: Chapter ID if applicable
+        preview:
+          type: string
+          description: Preview of the matched content
+        relevance:
+          type: number
+          description: Relevance score (0-1)
+          format: float

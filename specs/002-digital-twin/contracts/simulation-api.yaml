@@ -1,0 +1,234 @@
+# API Contract: Digital Twin Simulation Interface
+# Feature: Physical AI & Humanoid Robotics — Module 2: The Digital Twin
+# Date: 2025-12-12
+
+openapi: 3.0.0
+info:
+  title: Digital Twin Simulation API
+  description: API contract for Gazebo-Unity digital twin simulation system
+  version: 1.0.0
+  contact:
+    name: Digital Twin Simulation Team
+
+paths: {}
+
+components:
+  schemas:
+    # Robot State Schema
+    RobotState:
+      type: object
+      description: Current state of a robot in the simulation
+      properties:
+        robot_id:
+          type: string
+          description: Unique identifier for the robot
+        position:
+          $ref: '#/components/schemas/Vector3'
+        orientation:
+          $ref: '#/components/schemas/Quaternion'
+        joint_states:
+          type: array
+          items:
+            $ref: '#/components/schemas/JointState'
+        timestamp:
+          type: string
+          format: date-time
+          description: When this state was recorded
+
+    # Vector3 Schema
+    Vector3:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+          description: X coordinate
+        y:
+          type: number
+          format: float
+          description: Y coordinate
+        z:
+          type: number
+          format: float
+          description: Z coordinate
+
+    # Quaternion Schema
+    Quaternion:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        y:
+          type: number
+          format: float
+        z:
+          type: number
+          format: float
+        w:
+          type: number
+          format: float
+
+    # Joint State Schema
+    JointState:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the joint
+        position:
+          type: number
+          format: float
+          description: Joint position in radians
+        velocity:
+          type: number
+          format: float
+          description: Joint velocity in rad/s
+        effort:
+          type: number
+          format: float
+          description: Joint effort in N/m
+
+    # Sensor Data Schema
+    SensorData:
+      type: object
+      description: Base schema for sensor data
+      properties:
+        sensor_id:
+          type: string
+          description: Unique identifier for the sensor
+        timestamp:
+          type: string
+          format: date-time
+        frame_id:
+          type: string
+          description: Coordinate frame of the sensor
+        data_type:
+          type: string
+          description: Type of sensor data (LiDAR, IMU, Camera, etc.)
+
+    # LiDAR Data Schema
+    LidarData:
+      allOf:
+        - $ref: '#/components/schemas/SensorData'
+        - type: object
+          properties:
+            angle_min:
+              type: number
+              format: float
+              description: Minimum angle of the scan
+            angle_max:
+              type: number
+              format: float
+              description: Maximum angle of the scan
+            angle_increment:
+              type: number
+              format: float
+              description: Angular resolution
+            time_increment:
+              type: number
+              format: float
+              description: Time between measurements
+            scan_time:
+              type: number
+              format: float
+              description: Time between scans
+            range_min:
+              type: number
+              format: float
+              description: Minimum range value
+            range_max:
+              type: number
+              format: float
+              description: Maximum range value
+            ranges:
+              type: array
+              items:
+                type: number
+                format: float
+              description: Distance measurements
+
+    # IMU Data Schema
+    ImuData:
+      allOf:
+        - $ref: '#/components/schemas/SensorData'
+        - type: object
+          properties:
+            orientation:
+              $ref: '#/components/schemas/Quaternion'
+            orientation_covariance:
+              type: array
+              items:
+                type: number
+                format: float
+              description: Covariance matrix for orientation
+            angular_velocity:
+              $ref: '#/components/schemas/Vector3'
+            angular_velocity_covariance:
+              type: array
+              items:
+                type: number
+                format: float
+              description: Covariance matrix for angular velocity
+            linear_acceleration:
+              $ref: '#/components/schemas/Vector3'
+            linear_acceleration_covariance:
+              type: array
+              items:
+                type: number
+                format: float
+              description: Covariance matrix for linear acceleration
+
+    # Environment Configuration Schema
+    EnvironmentConfig:
+      type: object
+      properties:
+        gravity:
+          $ref: '#/components/schemas/Vector3'
+        friction_coefficient:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+        collision_detection:
+          type: boolean
+          description: Whether collision detection is enabled
+        simulation_step:
+          type: number
+          format: float
+          description: Time step for physics simulation in seconds
+        environment_name:
+          type: string
+          description: Name of the simulation environment
+
+    # Robot Command Schema
+    RobotCommand:
+      type: object
+      properties:
+        robot_id:
+          type: string
+          description: ID of the robot to command
+        command_type:
+          type: string
+          enum: [joint_trajectory, velocity, position]
+          description: Type of command
+        target_positions:
+          type: array
+          items:
+            type: number
+            format: float
+          description: Target joint positions
+        execution_time:
+          type: number
+          format: float
+          description: Time to execute the command in seconds
+        timestamp:
+          type: string
+          format: date-time
+
+# ROS 2 Message Type Mappings
+# This API contract corresponds to standard ROS 2 message types:
+# - RobotState → sensor_msgs/JointState + geometry_msgs/TransformStamped
+# - LidarData → sensor_msgs/LaserScan
+# - ImuData → sensor_msgs/Imu
+# - RobotCommand → trajectory_msgs/JointTrajectory or geometry_msgs/Twist

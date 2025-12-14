@@ -1,0 +1,59 @@
+# Capstone Project Configuration
+
+# Voice Recognition Parameters
+voice_recognition:
+  sample_rate: 16000
+  chunk_size: 1024
+  timeout: 1.0
+  phrase_time_limit: 5.0
+  energy_threshold: 300
+  
+# Whisper Service Parameters  
+whisper_service:
+  model: "whisper-1"
+  api_timeout: 30
+  max_audio_duration: 60
+  
+# Navigation Parameters
+navigation:
+  linear_velocity: 0.3  # Slower for demo purposes
+  angular_velocity: 0.3
+  goal_tolerance: 0.2   # Larger tolerance for demo
+  obstacle_distance_threshold: 0.5
+  
+# Cognitive Planning Parameters
+cognitive_planning:
+  llm_model: "gpt-3.5-turbo"
+  max_tokens: 200
+  temperature: 0.1
+  response_timeout: 15  # Longer timeout for demo
+  
+# Action Execution Parameters
+action_execution:
+  max_action_time: 60  # Longer for complex demos
+  action_retry_count: 2
+  action_retry_delay: 2.0
+
+# Perception Parameters
+perception:
+  detection_confidence_threshold: 0.7
+  object_matching_threshold: 0.8
+
+# Feedback Parameters
+feedback:
+  feedback_cooldown: 2.0  # Less frequent feedback during demos
+  verbose_feedback: True
+
+# Demo Parameters
+demo:
+  command_interval: 15.0  # Time between demo commands
+  auto_repeat: False      # Whether to repeat the demo sequence
+  enable_visualization: True
+  enable_logging: True
+
+# System Parameters
+system:
+  update_rate: 10.0
+  log_level: "INFO"
+  enable_feedback: True
+  feedback_timeout: 5.0

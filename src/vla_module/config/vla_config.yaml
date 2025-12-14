@@ -1,0 +1,42 @@
+# VLA System Configuration
+
+# Voice Recognition Parameters
+voice_recognition:
+  sample_rate: 16000
+  chunk_size: 1024
+  timeout: 1.0
+  phrase_time_limit: 5.0
+  energy_threshold: 300  # Adjust based on ambient noise
+  
+# Whisper Service Parameters  
+whisper_service:
+  model: "whisper-1"
+  api_timeout: 30
+  max_audio_duration: 60  # Maximum audio length in seconds
+
+# Navigation Parameters
+navigation:
+  linear_velocity: 0.5  # m/s
+  angular_velocity: 0.5  # rad/s
+  goal_tolerance: 0.1   # meters
+  obstacle_distance_threshold: 0.5  # meters
+  
+# Cognitive Planning Parameters
+cognitive_planning:
+  llm_model: "gpt-3.5-turbo"
+  max_tokens: 200
+  temperature: 0.1
+  response_timeout: 10  # seconds
+
+# Action Execution Parameters
+action_execution:
+  max_action_time: 30  # seconds
+  action_retry_count: 3
+  action_retry_delay: 1.0  # seconds
+
+# System Parameters
+system:
+  update_rate: 10.0  # Hz
+  log_level: "INFO"
+  enable_feedback: True
+  feedback_timeout: 5.0  # seconds

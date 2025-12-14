@@ -1,0 +1,499 @@
+/* Cleaned Docusaurus Custom CSS - Fixed Layout and Consistency */
+
+/* Color Variables - Maintaining Brand Identity */
+:root {
+  /* Primary Colors */
+  --ifm-color-primary: #1a365d;                    /* Deep navy blue */
+  --ifm-color-primary-dark: #152d4d;               /* Slightly darker */
+  --ifm-color-primary-darker: #122744;             /* Even deeper */
+  --ifm-color-primary-darkest: #0d1e33;            /* Deepest shade */
+  --ifm-color-primary-light: #2d4d75;              /* Lighter shade */
+  --ifm-color-primary-lighter: #3f638d;            /* Lighter still */
+  --ifm-color-primary-lightest: #527aa6;           /* Lightest primary */
+
+  /* Secondary Colors */
+  --ifm-color-secondary: #64748b;                  /* Slate gray */
+  --ifm-color-secondary-dark: #526175;             /* Darker slate */
+  --ifm-color-secondary-darker: #49576a;           /* Deeper slate */
+  --ifm-color-secondary-darkest: #3a4455;          /* Darkest slate */
+  --ifm-color-secondary-light: #7d8da3;            /* Light slate */
+  --ifm-color-secondary-lighter: #96a4b6;          /* Lighter slate */
+  --ifm-color-secondary-lightest: #b0bccd;         /* Lightest slate */
+
+  /* Accent Colors */
+  --ifm-color-accent: #00c9b7;                     /* Vibrant teal */
+  --ifm-color-accent-dark: #00a899;                /* Darker teal */
+  --ifm-color-accent-darker: #008c7f;              /* Deeper teal */
+  --ifm-color-accent-darkest: #007065;             /* Darkest teal */
+  --ifm-color-accent-light: #1ad1c1;               /* Lighter teal */
+  --ifm-color-accent-lighter: #33d8c9;             /* Light teal */
+  --ifm-color-accent-lightest: #66e2d7;            /* Lightest teal */
+
+  /* Text Colors */
+  --ifm-color-text-primary: #1a202c;               /* Deep charcoal */
+  --ifm-color-text-secondary: #2d3748;             /* Charcoal */
+  --ifm-color-text-tertiary: #4a5568;              /* Medium gray */
+  --ifm-color-text-quaternary: #718096;            /* Light gray */
+
+  /* Background Colors */
+  --ifm-background-color: #fafbfc;                 /* Very soft white */
+  --ifm-background-surface-color: #f8fafc;         /* Soft blue-white */
+  --ifm-code-background: #f0f4f8;                  /* Light blue-gray for code */
+  --ifm-content-background: #ffffff;               /* Pure white for content */
+
+  /* Border Colors */
+  --ifm-color-border: #e2e8f0;                     /* Light gray-blue */
+  --ifm-color-border-heavy: #cbd5e0;               /* Medium gray-blue */
+  --ifm-color-border-light: #f1f5f9;               /* Very light border */
+
+  /* Code Block Colors */
+  --ifm-code-color: #2d3748;                       /* Readable code text */
+  --ifm-pre-background: #f0f4f8;                   /* Code block bg */
+  --ifm-pre-color: #2d3748;                        /* Code text color */
+
+  /* Typography */
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --ifm-line-height-base: 1.65;                    /* Optimal for reading */
+  --ifm-heading-line-height: 1.25;                 /* Tighter, more book-like */
+
+  /* Spacing */
+  --ifm-spacing-vertical: 1.5rem;
+  --ifm-spacing-horizontal: 1.5rem;
+
+  /* Border Radius */
+  --ifm-global-radius: 6px;                        /* Softer corners */
+  --ifm-card-border-radius: 8px;                   /* Gentle card curves */
+
+  /* Shadow */
+  --ifm-global-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 1px 3px 1px rgba(0, 0, 0, 0.03);
+  --ifm-global-shadow-heavy: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  /* Z-index */
+  --ifm-z-index-navbar: 100;
+  --ifm-z-index-overlay: 200;
+}
+
+/* Dark theme overrides */
+[data-theme='dark'] {
+  /* Primary Colors - Adjusted for dark mode */
+  --ifm-color-primary: #5a88b9;
+  --ifm-color-primary-dark: #4a7ab3;
+  --ifm-color-primary-darker: #3a6bae;
+  --ifm-color-primary-darkest: #2a5bad;
+  --ifm-color-primary-light: #7ca5cc;
+  --ifm-color-primary-lighter: #9bc0dd;
+  --ifm-color-primary-lightest: #bbd9ea;
+
+  /* Secondary Colors - Adjusted for dark mode */
+  --ifm-color-secondary: #a0aec0;
+  --ifm-color-secondary-dark: #8a9ab8;
+  --ifm-color-secondary-darker: #7d90af;
+  --ifm-color-secondary-darkest: #7082a6;
+  --ifm-color-secondary-light: #b4beda;
+  --ifm-color-secondary-lighter: #c6d2e4;
+  --ifm-color-secondary-lightest: #e2e9f4;
+
+  /* Accent Colors - Consistent in dark mode */
+  --ifm-color-accent: #00c9b7;
+  --ifm-color-accent-dark: #00a899;
+  --ifm-color-accent-darker: #008c7f;
+  --ifm-color-accent-darkest: #007065;
+  --ifm-color-accent-light: #1ad1c1;
+  --ifm-color-accent-lighter: #33d8c9;
+  --ifm-color-accent-lightest: #66e2d7;
+
+  /* Text Colors - Optimized for dark backgrounds */
+  --ifm-color-text-primary: #f7fafc;
+  --ifm-color-text-secondary: #e2e8f0;
+  --ifm-color-text-tertiary: #cbd5e0;
+  --ifm-color-text-quaternary: #a0aec0;
+
+  /* Background Colors - Dark theme variations */
+  --ifm-background-color: #121826;
+  --ifm-background-surface-color: #1a2232;
+  --ifm-code-background: #161d2b;
+  --ifm-content-background: #171d2b;
+
+  /* Border Colors - Dark mode borders */
+  --ifm-color-border: #2d3748;
+  --ifm-color-border-heavy: #4a5568;
+  --ifm-color-border-light: #232d3d;
+
+  /* Code Block Colors */
+  --ifm-pre-background: #161d2b;
+  --ifm-pre-color: #e2e8f0;
+}
+
+/* Typography enhancements for readability */
+html {
+  font-feature-settings: 'liga' 1, 'clig' 1, 'calt' 1, 'kern' 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling for better reading experience */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hero Section - Simplified styling to avoid conflicts */
+.hero--primary {
+  background: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
+  padding: 4rem 0;
+  color: white;
+}
+
+.hero__title {
+  font-family: var(--ifm-font-family-base);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero__subtitle {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  opacity: 0.9;
+  max-width: 65ch;
+  margin: 0 auto 2rem;
+  font-weight: 400;
+}
+
+/* Heading styles with proper spacing */
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  line-height: var(--ifm-heading-line-height);
+  color: var(--ifm-color-text-primary);
+}
+
+.markdown h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.markdown h2 {
+  font-size: 2rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--ifm-color-border);
+  padding-bottom: 0.5rem;
+}
+
+.markdown h3 {
+  font-size: 1.75rem;
+  margin-top: 1.8rem;
+}
+
+.markdown h4 {
+  font-size: 1.5rem;
+  margin-top: 1.6rem;
+}
+
+.markdown h5 {
+  font-size: 1.25rem;
+  margin-top: 1.4rem;
+}
+
+.markdown h6 {
+  font-size: 1.1rem;
+  margin-top: 1.2rem;
+}
+
+/* Paragraph styling with consistent spacing */
+.markdown p {
+  margin-bottom: 1.25rem;
+  line-height: var(--ifm-line-height-base);
+  color: var(--ifm-color-text-secondary);
+  font-size: 1.05rem;
+}
+
+/* Basic markdown typography */
+.markdown strong {
+  font-weight: 600;
+  color: var(--ifm-color-text-primary);
+}
+
+.markdown em {
+  color: var(--ifm-color-text-secondary);
+}
+
+/* Code block styling respecting Docusaurus defaults */
+code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.85em;
+  background-color: var(--ifm-code-background);
+  color: var(--ifm-code-color);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--ifm-global-radius);
+  border: 1px solid var(--ifm-color-border-light);
+}
+
+pre code {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 1.25rem;
+  border-radius: var(--ifm-card-border-radius);
+  border: 1px solid var(--ifm-color-border);
+  background-color: var(--ifm-pre-background);
+  color: var(--ifm-pre-color);
+  display: block;
+  overflow-x: auto;
+}
+
+/* Blockquote styling */
+blockquote {
+  border-left: 4px solid var(--ifm-color-accent);
+  background-color: color-mix(in srgb, var(--ifm-color-accent), transparent 92%);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 var(--ifm-card-border-radius) var(--ifm-card-border-radius) 0;
+  font-style: italic;
+  color: var(--ifm-color-text-tertiary);
+  border: 1px solid var(--ifm-color-border-light);
+}
+
+/* Table styling */
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-radius: var(--ifm-card-border-radius);
+  overflow: hidden;
+  box-shadow: var(--ifm-global-shadow);
+}
+
+.table th {
+  background-color: var(--ifm-background-surface-color);
+  font-weight: 600;
+  color: var(--ifm-color-text-primary);
+  border-bottom: 2px solid var(--ifm-color-border-heavy);
+  padding: 0.8rem 1rem;
+}
+
+.table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--ifm-color-border);
+  color: var(--ifm-color-text-secondary);
+  border-top: 1px solid var(--ifm-color-border);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Card styling */
+.card {
+  border-radius: var(--ifm-card-border-radius);
+  box-shadow: var(--ifm-global-shadow);
+  border: 1px solid var(--ifm-color-border);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ifm-global-shadow-heavy);
+}
+
+/* Button styling */
+.button--primary {
+  background-color: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  border-radius: var(--ifm-global-radius);
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--ifm-global-shadow);
+}
+
+.button--primary:hover {
+  background-color: var(--ifm-color-primary-dark);
+  border-color: var(--ifm-color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--ifm-global-shadow-heavy);
+}
+
+.button--accent {
+  background-color: var(--ifm-color-accent);
+  border-color: var(--ifm-color-accent);
+  color: var(--ifm-color-text-primary);
+}
+
+.button--accent:hover {
+  background-color: var(--ifm-color-accent-dark);
+  border-color: var(--ifm-color-accent-dark);
+}
+
+/* Navigation sidebar */
+.menu__link {
+  border-radius: var(--ifm-global-radius);
+  padding: 0.6rem 1rem;
+  margin: 0.1rem 0;
+  transition: all 0.2s ease;
+}
+
+.menu__link:hover {
+  background-color: color-mix(in srgb, var(--ifm-color-primary), transparent 92%);
+}
+
+.menu__list-item-collapsible .menu__link--active,
+.menu__list-item-collapsible .menu__link--active:hover {
+  background-color: color-mix(in srgb, var(--ifm-color-accent), transparent 92%);
+  border-left: 3px solid var(--ifm-color-accent);
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+/* Navbar styling */
+.navbar {
+  background-color: var(--ifm-background-color);
+  border-bottom: 1px solid var(--ifm-color-border);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: var(--ifm-z-index-navbar);
+  transition: all 0.2s ease;
+}
+
+.navbar__logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar__item,
+.navbar__link {
+  color: var(--ifm-color-text-secondary);
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+}
+
+.navbar__item:hover,
+.navbar__link:hover {
+  color: var(--ifm-color-primary);
+  background-color: var(--ifm-background-surface-color);
+  text-decoration: none;
+}
+
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  background-color: color-mix(in srgb, var(--ifm-color-accent), transparent 92%);
+}
+
+/* Pagination navigation */
+.pagination-nav__item {
+  flex: 1;
+  margin: 0.5rem;
+  border-radius: var(--ifm-card-border-radius);
+  border: 1px solid var(--ifm-color-border);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.pagination-nav__item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ifm-global-shadow-heavy);
+}
+
+.pagination-nav__label {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Table of Contents */
+.table-of-contents__link {
+  display: block;
+  padding: 0.25rem 0;
+  color: var(--ifm-color-text-tertiary);
+  transition: all 0.2s ease;
+}
+
+.table-of-contents__link:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--ifm-background-surface-color);
+  border-top: 1px solid var(--ifm-color-border);
+  padding: 2rem 0 3rem;
+  margin-top: 4rem;
+}
+
+.footer__title {
+  color: var(--ifm-color-text-primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ifm-background-surface-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ifm-color-border-heavy);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-color-border);
+}
+
+/* Focus styles for accessibility */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ifm-color-accent);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .sidebar,
+  .pagination-nav,
+  .footer {
+    display: none !important;
+  }
+
+  .markdown h1,
+  .markdown h2,
+  .markdown h3 {
+    page-break-after: avoid;
+    page-break-before: auto;
+  }
+
+  .markdown p {
+    orphans: 3;
+    widows: 3;
+  }
+}
